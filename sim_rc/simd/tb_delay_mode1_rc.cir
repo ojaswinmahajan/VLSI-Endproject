@@ -1,0 +1,66 @@
+* SIMD 8-bit adder -- worst-case delay in dual 4-bit mode, SIMD_MODE=1 (Part II Q3)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* Lower half: Phase A  A=0xFF B=0x00, Cin0 0->1 @1n, 1->0 @3n (S0..S3 toggle, S4..S7 must NOT)
+*             Phase B  Cin0=1, A_lo=1110->1111 (a0 rises 8n, falls 10n)
+* Upper half: Phase C  Cin0=0, B=0x10, A_hi=1110->1111 (a4 rises 14n, falls 16n): generate at bit 4
+*             ripples through bits 5..7 to S7/Cout (CLA1's carry-in is forced to 0).
+.include simd8_postRC.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vsimd simd 0 1.8
+Vcin cin 0 PWL(0 0 1n 0 1.1n 1.8 3n 1.8 3.1n 0 6n 0 6.1n 1.8 12n 1.8 12.1n 0)
+Va0 a0 0 PWL(0 1.8 6n 1.8 6.1n 0 8n 0 8.1n 1.8 10n 1.8 10.1n 0 12n 0 12.1n 0)
+Va4 a4 0 PWL(0 1.8 12n 1.8 12.1n 0 14n 0 14.1n 1.8 16n 1.8 16.1n 0)
+Vb4 b4 0 PWL(0 0 12n 0 12.1n 1.8)
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Va5 a5 0 1.8
+Va6 a6 0 1.8
+Va7 a7 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+Vb5 b5 0 0
+Vb6 b6 0 0
+Vb7 b7 0 0
+Mlps0 ld_s0 s0 Vdd Vdd pfet w=20 l=2
+Mlns0 ld_s0 s0 Gnd Gnd nfet w=10 l=2
+Mlps1 ld_s1 s1 Vdd Vdd pfet w=20 l=2
+Mlns1 ld_s1 s1 Gnd Gnd nfet w=10 l=2
+Mlps2 ld_s2 s2 Vdd Vdd pfet w=20 l=2
+Mlns2 ld_s2 s2 Gnd Gnd nfet w=10 l=2
+Mlps3 ld_s3 s3 Vdd Vdd pfet w=20 l=2
+Mlns3 ld_s3 s3 Gnd Gnd nfet w=10 l=2
+Mlps4 ld_s4 s4 Vdd Vdd pfet w=20 l=2
+Mlns4 ld_s4 s4 Gnd Gnd nfet w=10 l=2
+Mlps5 ld_s5 s5 Vdd Vdd pfet w=20 l=2
+Mlns5 ld_s5 s5 Gnd Gnd nfet w=10 l=2
+Mlps6 ld_s6 s6 Vdd Vdd pfet w=20 l=2
+Mlns6 ld_s6 s6 Gnd Gnd nfet w=10 l=2
+Mlps7 ld_s7 s7 Vdd Vdd pfet w=20 l=2
+Mlns7 ld_s7 s7 Gnd Gnd nfet w=10 l=2
+Mlpcout ld_cout cout Vdd Vdd pfet w=20 l=2
+Mlncout ld_cout cout Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 18n 0 5p
+meas tran t_cinr_s3 TRIG v(cin) VAL=0.9 RISE=1 TD=1n TARG v(s3) VAL=0.9 CROSS=1 TD=1n
+meas tran t_cinf_s3 TRIG v(cin) VAL=0.9 FALL=1 TD=3n TARG v(s3) VAL=0.9 CROSS=1 TD=3n
+meas tran t_a0r_s3 TRIG v(a0) VAL=0.9 RISE=1 TD=8n TARG v(s3) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0f_s3 TRIG v(a0) VAL=0.9 FALL=1 TD=10n TARG v(s3) VAL=0.9 CROSS=1 TD=10n
+meas tran t_a4r_s7 TRIG v(a4) VAL=0.9 RISE=1 TD=14n TARG v(s7) VAL=0.9 CROSS=1 TD=14n
+meas tran t_a4f_s7 TRIG v(a4) VAL=0.9 FALL=1 TD=16n TARG v(s7) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a4r_cout TRIG v(a4) VAL=0.9 RISE=1 TD=14n TARG v(cout) VAL=0.9 CROSS=1 TD=14n
+meas tran t_a4f_cout TRIG v(a4) VAL=0.9 FALL=1 TD=16n TARG v(cout) VAL=0.9 CROSS=1 TD=16n
+compose allt values $&t_cinr_s3 $&t_cinf_s3 $&t_a0r_s3 $&t_a0f_s3 $&t_a4r_s7 $&t_a4f_s7 $&t_a4r_cout $&t_a4f_cout
+let tpd_max = vecmax(allt)
+print tpd_max
+meas tran s7_min MIN v(s7) FROM=0.5n TO=6n
+print s7_min   $ stays high in phase A: upper half isolated from Cin0
+set curplottitle = Ojaswin-Mahajan-2026122002-PartII-Q3-simd8-mode1-postlayout-RC
+plot v(cin) v(a4)+2 v(s3)+4 v(s7)+6 v(cout)+8 v(gate/y)+10
+.endc
+.end

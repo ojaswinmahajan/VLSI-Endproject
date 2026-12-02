@@ -1,0 +1,40 @@
+* TSPC DFF -- setup time (Part I Q4): D falls 1->0 'toff' before the clock edge; Q must capture 0
+* Clock 250 MHz, 100 ps edges; Q drives the assignment's 20/10 lambda inverter. Times at 50% Vdd.
+* Pick ONE netlist:
+.include dff_pre.sp
+*.include dff_post.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)   ; rising edges at 1.05n, 5.05n, 9.05n (50%)
+Mlp ld out Vdd Vdd pfet w=20 l=2      ; load inverter
+Mln ld out Gnd Gnd nfet w=10 l=2
+.param toff=1n
+VD d 0 PWL(0 1.8 '5.05n-toff-50p' 1.8 '5.05n-toff+50p' 0)   ; D falls 'toff' BEFORE the 5.05n edge (worst polarity)
+
+.control
+* sweep: tcq grows as toff shrinks; setup time = smallest toff with tcq <= 1.1 x tcq(toff=1ns)
+foreach off 1000p 300p 200p 150p 130p 120p 110p 105p 100p 95p 90p 85p 80p 75p 70p 65p 60p 55p 50p 40p 30p 20p 10p 0p
+  alterparam toff = $off
+  reset
+  tran 2p 8n 0 5p
+  meas tran qend FIND v(out) AT=7.9n
+  if qend < 0.9
+    meas tran tcq TRIG v(clk) VAL=0.9 RISE=2 TARG v(out) VAL=0.9 FALL=1 TD=4.5n
+    echo "setup toff = $off   tcq = $&tcq"
+  else
+    echo "setup toff = $off   FAILED"
+  end
+end
+* re-run three cases for the plot: far from the edge, at the post-layout boundary, just failing
+destroy all
+foreach off 1000p 120p 70p
+  alterparam toff = $off
+  reset
+  tran 2p 8n 0 5p
+end
+setplot tran1
+set curplottitle = Ojaswin-Mahajan-2026122002-Q4-dff-setup-prelayout
+plot tran1.v(clk) tran1.v(d)+2 tran2.v(d)+2 tran3.v(d)+2 tran1.v(out)+4 tran2.v(out)+4 tran3.v(out)+4
+.endc
+.end

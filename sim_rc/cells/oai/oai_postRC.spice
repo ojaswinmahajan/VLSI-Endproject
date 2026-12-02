@@ -1,0 +1,105 @@
+* R+C extraction of oai_tap: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 y.t0 a a_22_14.t0 Gnd nfet w=8 l=2
++  ad=96 pd=40 as=152 ps=70
+M1001 a_36_37.t0 a y.t1 Vdd pfet w=20 l=2
++  ad=240 pd=64 as=240 ps=64
+M1002 a_22_14.t1 b y.t2 Gnd nfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 a_22_14.t2 c Gnd Gnd nfet w=8 l=2
++  ad=0 pd=0 as=88 ps=38
+M1004 Vdd b a_36_37.t1 Vdd pfet w=20 l=2
++  ad=360 pd=116 as=0 ps=0
+M1005 y.t3 c Vdd Vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+R0 a_36_37.t0 a_36_37.t1 4.5
+R1 y.n1 y.t1 1.875
+R2 y.n1 y.t3 2.625
+R3 y y.n2 3.272
+R4 y.n0 y.t2 4.187
+R5 y.n0 y.t0 5.862
+R6 y.n2 y.n0 6.16
+R7 y.n2 y.n1 6.936
+R8 a_22_14.n0 a_22_14.t1 17.133
+R9 a_22_14.t0 a_22_14.n0 4.187
+R10 a_22_14.n0 a_22_14.t2 5.862
+RL0 u/c c 1m
+RL1 u/a a 1m
+RL2 u/b b 1m
+RL3 u/y y 1m
+C0 b a 0.1000fF
+C1 Vdd c 0.2300fF
+C2 Vdd b 0.2300fF
+C3 y.t0 a_22_14.n0 0.0041fF
+C4 y.n0 a_22_14.n0 0.0072fF
+C5 y.n0 a_22_14.t1 0.0049fF
+C6 y.t1 a_22_14.n0 0.0073fF
+C7 y.t1 a_22_14.t1 0.0050fF
+C8 y.t3 a_22_14.n0 0.0103fF
+C9 y.t3 a_22_14.t1 0.0070fF
+C10 y.n1 a_22_14.n0 0.0191fF
+C11 y.n1 a_22_14.t1 0.0131fF
+C12 y.n2 a_22_14.t0 0.0047fF
+C13 y.n2 a_22_14.n0 0.0390fF
+C14 y.n2 a_22_14.t1 0.0266fF
+C15 y.n2 a_22_14.t2 0.0065fF
+C16 y a_22_14.n0 0.0053fF
+C17 a a_22_14.t0 0.0012fF
+C18 a a_22_14.n0 0.0102fF
+C19 a a_22_14.t1 0.0069fF
+C20 a a_22_14.t2 0.0017fF
+C21 y.t2 a 0.0055fF
+C22 y.t0 a 0.0078fF
+C23 y.n0 a 0.0135fF
+C24 y.t1 a 0.0139fF
+C25 y.t3 a 0.0194fF
+C26 y.n1 a 0.0362fF
+C27 y.n2 a 0.0737fF
+C28 y a 0.0100fF
+C29 y.t2 Vdd 0.0040fF
+C30 y.t0 Vdd 0.0056fF
+C31 y.n0 Vdd 0.0098fF
+C32 y.t1 Vdd 0.0100fF
+C33 y.t3 Vdd 0.0140fF
+C34 y.n1 Vdd 0.0261fF
+C35 y.n2 Vdd 0.0532fF
+C36 y Vdd 0.0072fF
+C37 b a_22_14.t0 0.0012fF
+C38 b a_22_14.n0 0.0102fF
+C39 b a_22_14.t1 0.0069fF
+C40 b a_22_14.t2 0.0017fF
+C41 Vdd a 0.2300fF
+C42 y.t2 c 0.0009fF
+C43 y.t0 c 0.0013fF
+C44 y.n0 c 0.0023fF
+C45 y.t1 c 0.0023fF
+C46 y.t3 c 0.0032fF
+C47 y.n1 c 0.0060fF
+C48 y.n2 c 0.0123fF
+C49 y c 0.0017fF
+C50 y.t2 b 0.0040fF
+C51 y.t0 b 0.0056fF
+C52 y.n0 b 0.0098fF
+C53 y.t1 b 0.0100fF
+C54 y.t3 b 0.0140fF
+C55 y.n1 b 0.0261fF
+C56 y.n2 b 0.0532fF
+C57 y b 0.0072fF
+C58 a_22_14.t0 Gnd 0.0321fF
+C59 a_22_14.n0 Gnd 0.2691fF
+C60 a_22_14.t1 Gnd 0.1838fF
+C61 a_22_14.t2 Gnd 0.0450fF
+C62 y.t2 Gnd 0.0055fF
+C63 y.t0 Gnd 0.0078fF
+C64 y.n0 Gnd 0.0135fF
+C65 y.t1 Gnd 0.0139fF
+C66 y.t3 Gnd 0.0194fF
+C67 y.n1 Gnd 0.0362fF
+C68 y.n2 Gnd 0.0737fF
+C69 y Gnd 0.0100fF
+C70 b Gnd 0.0600fF
+C71 a Gnd 0.0600fF
+C72 c Gnd 0.0600fF
+C73 Vdd Gnd 2.0500fF

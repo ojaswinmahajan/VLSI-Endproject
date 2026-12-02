@@ -1,0 +1,60 @@
+* Registered 4-bit CLA (cla_dff layout) -- functional check (Part I Q6 / Q8)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+.include cla_dff_postRC.spice
+.include ../models/magic_models.lib
+
+.param T=4000p
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p '0.5*T-100p' 'T')   ; rising edges (50%) at 1.05n + k*T
+Va0 a0 0 PWL(0.0000n 1.8 7.0000n 1.8 7.1000n 0 15.0000n 0 15.1000n 1.8 39.0000n 1.8 39.1000n 0 43.0000n 0 43.1000n 1.8)
+Va1 a1 0 PWL(0.0000n 1.8 15.0000n 1.8 15.1000n 0 35.0000n 0 35.1000n 1.8)
+Va2 a2 0 PWL(0.0000n 1.8 19.0000n 1.8 19.1000n 0 27.0000n 0 27.1000n 1.8 31.0000n 1.8 31.1000n 0 35.0000n 0 35.1000n 1.8 39.0000n 1.8 39.1000n 0 43.0000n 0 43.1000n 1.8)
+Va3 a3 0 PWL(0.0000n 1.8 11.0000n 1.8 11.1000n 0 19.0000n 0 19.1000n 1.8 23.0000n 1.8 23.1000n 0 39.0000n 0 39.1000n 1.8 43.0000n 1.8 43.1000n 0)
+Vb0 b0 0 PWL(0.0000n 0 11.0000n 0 11.1000n 1.8 19.0000n 1.8 19.1000n 0 31.0000n 0 31.1000n 1.8 35.0000n 1.8 35.1000n 0 43.0000n 0 43.1000n 1.8)
+Vb1 b1 0 PWL(0.0000n 0 7.0000n 0 7.1000n 1.8 11.0000n 1.8 11.1000n 0 15.0000n 0 15.1000n 1.8 19.0000n 1.8 19.1000n 0 39.0000n 0 39.1000n 1.8 43.0000n 1.8 43.1000n 0)
+Vb2 b2 0 PWL(0.0000n 0 7.0000n 0 7.1000n 1.8 15.0000n 1.8 15.1000n 0 19.0000n 0 19.1000n 1.8 27.0000n 1.8 27.1000n 0 39.0000n 0 39.1000n 1.8 43.0000n 1.8 43.1000n 0)
+Vb3 b3 0 PWL(0.0000n 0 7.0000n 0 7.1000n 1.8 11.0000n 1.8 11.1000n 0 23.0000n 0 23.1000n 1.8 27.0000n 1.8 27.1000n 0 39.0000n 0 39.1000n 1.8)
+Vc0 c0 0 PWL(0.0000n 0 3.0000n 0 3.1000n 1.8 19.0000n 1.8 19.1000n 0 23.0000n 0 23.1000n 1.8 27.0000n 1.8 27.1000n 0 35.0000n 0 35.1000n 1.8 39.0000n 1.8 39.1000n 0 43.0000n 0 43.1000n 1.8)
+* vectors (A,B,c0), one per clock: (F,0,0) (F,0,1) (E,E,1) (6,5,1) (5,3,1) (9,4,0) (1,C,1) (5,0,0) (1,1,0) (7,0,1) (A,E,0) (7,9,1)
+* expected S = A+B+c0 appears on s3..s0,cout one cycle after the vector is captured
+
+.control
+tran 2p 57.050n 0 5p
+* check: sample s0..s3,cout just before the edge after each result is captured; count wrong bits
+compose e0 values 1 0 1 0 1 1 0 1 0 0 0 1
+compose e1 values 1 0 0 0 0 0 1 0 1 0 0 0
+compose e2 values 1 0 1 1 0 1 1 1 0 0 0 0
+compose e3 values 1 0 1 1 1 1 1 0 0 1 1 0
+compose e4 values 0 1 1 0 0 0 0 0 0 0 1 1
+let nerr = 0
+let k = 0
+while k < 12
+  let ts = 1.05n + (k+1.9)*4000p
+  meas tran q0 FIND v(s0) AT=$&ts
+  if (q0 gt 0.9) ne e0[k]
+    let nerr = nerr + 1
+  end
+  meas tran q1 FIND v(s1) AT=$&ts
+  if (q1 gt 0.9) ne e1[k]
+    let nerr = nerr + 1
+  end
+  meas tran q2 FIND v(s2) AT=$&ts
+  if (q2 gt 0.9) ne e2[k]
+    let nerr = nerr + 1
+  end
+  meas tran q3 FIND v(s3) AT=$&ts
+  if (q3 gt 0.9) ne e3[k]
+    let nerr = nerr + 1
+  end
+  meas tran q4 FIND v(cout) AT=$&ts
+  if (q4 gt 0.9) ne e4[k]
+    let nerr = nerr + 1
+  end
+  let k = k + 1
+end
+echo "wrong output bits (0 = adder works at this clock):"
+print nerr
+set curplottitle = Ojaswin-Mahajan-2026122002-Q6-top-function-postlayout-RC
+plot v(clk) v(a0)+2 v(c0)+4 v(s0)+6 v(s3)+8 v(cout)+10
+.endc
+.end

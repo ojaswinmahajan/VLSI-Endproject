@@ -1,0 +1,86 @@
+* R+C extraction of cgate: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 uinv/out.t1 simd Gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=60 ps=44
+M1001 uinv/out.t0 simd Vdd Vdd pfet w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+M1002 Gnd simd y.t0 Gnd nfet w=8 l=2
++  ad=0 pd=0 as=80 ps=52
+M1003 y.t2 uinv/out.t2 a.t1 Gnd nfet w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1004 y.t1 simd a.t0 Vdd pfet w=15 l=2
++  ad=75 pd=40 as=75 ps=40
+R0 a a.n0 1.246
+R1 a.n0 a.t0 11.563
+R2 a.n0 a.t1 12.282
+R3 y y.n1 1.085
+R4 y.n1 y.n0 3.668
+R5 y.n0 y.t2 8.552
+R6 y.n0 y.t0 8.562
+R7 y.n1 y.t1 11.71
+R8 uinv/out.t0 uinv/out 8.796
+R9 uinv/out uinv/out.t1 11.151
+R10 uinv/out uinv/out.t2 37.672
+RL0 uinv/in1 simd 1m
+C0 simd uinv/out.t2 0.0098fF
+C1 simd uinv/out.t1 0.0032fF
+C2 simd uinv/out 0.1072fF
+C3 simd uinv/out.t0 0.0098fF
+C4 simd y.t0 0.0021fF
+C5 simd y.t2 0.0021fF
+C6 simd y.n0 0.0114fF
+C7 simd y.t1 0.0068fF
+C8 simd y.n1 0.0386fF
+C9 simd y 0.0090fF
+C10 a.t1 uinv/out 0.0051fF
+C11 a.t0 uinv/out 0.0095fF
+C12 a.n0 uinv/out.t2 0.0053fF
+C13 a.n0 uinv/out 0.0583fF
+C14 a.n0 uinv/out.t0 0.0053fF
+C15 a uinv/out 0.0165fF
+C16 simd a.t1 0.0069fF
+C17 simd a.t0 0.0127fF
+C18 simd a.n0 0.0783fF
+C19 simd a 0.0221fF
+C20 y.n0 a.n0 0.0468fF
+C21 y.n0 a 0.0132fF
+C22 y.t1 a.n0 0.0281fF
+C23 y.n1 a.t1 0.0140fF
+C24 y.n1 a.t0 0.0259fF
+C25 y.n1 a.n0 0.1594fF
+C26 y.n1 a 0.0451fF
+C27 y a.n0 0.0370fF
+C28 y a 0.0105fF
+C29 Vdd uinv/out.t2 0.0346fF
+C30 Vdd uinv/out.t1 0.0113fF
+C31 Vdd uinv/out 0.3795fF
+C32 Vdd uinv/out.t0 0.0347fF
+C33 simd Vdd 0.6000fF
+C34 Vdd y.t0 0.0085fF
+C35 Vdd y.t2 0.0084fF
+C36 Vdd y.n0 0.0454fF
+C37 Vdd y.t1 0.0272fF
+C38 Vdd y.n1 0.1546fF
+C39 Vdd y 0.0359fF
+C40 Vdd a.t1 0.0160fF
+C41 Vdd a.t0 0.0297fF
+C42 Vdd a.n0 0.1826fF
+C43 Vdd a 0.0516fF
+C44 y.t0 Gnd 0.0169fF
+C45 y.t2 Gnd 0.0169fF
+C46 y.n0 Gnd 0.0908fF
+C47 y.t1 Gnd 0.0544fF
+C48 y.n1 Gnd 0.3092fF
+C49 y Gnd 0.0718fF
+C50 a.t1 Gnd 0.0304fF
+C51 a.t0 Gnd 0.0562fF
+C52 a.n0 Gnd 0.3457fF
+C53 a Gnd 0.0977fF
+C54 uinv/out.t2 Gnd 0.0210fF
+C55 uinv/out.t1 Gnd 0.0069fF
+C56 uinv/out Gnd 0.2310fF
+C57 uinv/out.t0 Gnd 0.0211fF
+C58 simd Gnd 0.2900fF
+C59 Vdd Gnd 2.3600fF

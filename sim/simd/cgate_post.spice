@@ -1,0 +1,28 @@
+* SPICE3 file created from cgate.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 uinv/out simd Gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=60 ps=44
+M1001 uinv/out simd Vdd Vdd pfet w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+M1002 Gnd simd y Gnd nfet w=8 l=2
++  ad=0 pd=0 as=80 ps=52
+M1003 y uinv/out a Gnd nfet w=8 l=2
++  ad=0 pd=0 as=40 ps=26
+M1004 y simd a Vdd pfet w=15 l=2
++  ad=75 pd=40 as=75 ps=40
+C0 Vdd a 0.28fF
+C1 a uinv/out 0.10fF
+C2 a y 0.38fF
+C3 Vdd simd 0.60fF
+C4 simd uinv/out 0.13fF
+C5 simd y 0.07fF
+C6 Vdd uinv/out 0.46fF
+C7 Vdd y 0.28fF
+C8 simd a 0.12fF
+C9 y Gnd 0.83fF
+C10 a Gnd 0.53fF
+C11 simd Gnd 0.80fF
+C12 uinv/out Gnd 0.38fF
+C13 Vdd Gnd 2.86fF

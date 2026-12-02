@@ -1,0 +1,31 @@
+magic
+tech scmos
+timestamp 1796164721
+<< nwell >>
+rect 62 29 77 68
+<< psubstratepcontact >>
+rect 69 0 74 5
+<< nsubstratencontact >>
+rect 69 60 74 65
+<< metal1 >>
+rect 60 60 69 65
+rect 74 60 77 65
+rect 60 0 69 5
+rect 74 0 77 5
+<< metal2 >>
+rect 17 32 20 35
+rect 36 32 39 35
+rect 45 32 48 35
+rect 61 24 64 27
+use oai  u
+timestamp 1796164721
+transform 1 0 0 0 1 0
+box 0 0 66 65
+<< labels >>
+rlabel metal2 18 33 18 33 0 c
+rlabel metal2 37 33 37 33 0 a
+rlabel metal2 46 33 46 33 0 b
+rlabel metal2 62 25 62 25 0 y
+rlabel space 1 61 1 61 0 Vdd
+rlabel space 1 2 1 2 0 Gnd
+<< end >>

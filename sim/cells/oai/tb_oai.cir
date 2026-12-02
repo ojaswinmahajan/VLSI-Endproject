@@ -1,0 +1,25 @@
+* OAI21  y = !((a+b).c) -- worst-case delay testbench (Part I Q3)
+* Worst case: c toggles with a=0, b=1
+* Load: the assignment's 20/10 lambda inverter. Input edges 100 ps. Delays at 50% Vdd.
+* Pick ONE netlist: pre-layout (schematic) or post-layout (extracted from Magic, unchanged)
+.include oai_pre.sp
+*.include oai_post.spice
+.include ../../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vc c 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)   ; toggling input (worst case)
+Va a 0 0
+Vb b 0 1.8
+Mlp ld y Vdd Vdd pfet w=20 l=2      ; load inverter
+Mln ld y Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 5n
+meas tran tphl TRIG v(c) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=1
+meas tran tplh TRIG v(c) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 RISE=1
+let tpd = (tplh+tphl)/2
+print tpd
+set curplottitle = Ojaswin-Mahajan-2026122002-Q3-oai-prelayout
+plot v(c) v(y)
+.endc
+.end

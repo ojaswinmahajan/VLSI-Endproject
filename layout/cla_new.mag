@@ -1,0 +1,253 @@
+magic
+tech scmos
+timestamp 1796154773
+<< metal1 >>
+rect 255 249 265 254
+rect 192 9 202 14
+<< metal2 >>
+rect 127 285 131 286
+rect 127 281 198 285
+rect 127 237 131 281
+rect 195 241 212 246
+rect 195 232 200 241
+rect 256 226 269 230
+rect 42 218 47 220
+rect 42 163 47 164
+rect 189 157 194 159
+rect 43 106 48 117
+rect 180 111 185 117
+rect 120 104 125 107
+rect 43 99 48 100
+rect 43 43 48 44
+<< m234contact >>
+rect 198 278 204 285
+rect 236 247 241 252
+rect 112 238 117 243
+rect 90 232 95 237
+rect 227 236 232 241
+rect 133 222 138 227
+rect 151 224 156 229
+rect 170 224 175 229
+rect 300 221 305 226
+rect 42 213 47 218
+rect 179 213 184 218
+rect 315 202 320 207
+rect 42 164 47 169
+rect 189 159 194 164
+rect 95 149 100 154
+rect 107 152 112 157
+rect 126 148 131 154
+rect 199 150 205 156
+rect 150 142 155 147
+rect 164 142 170 148
+rect 179 137 184 142
+rect 215 136 220 141
+rect 43 117 48 122
+rect 180 117 185 123
+rect 96 107 101 112
+rect 120 107 125 112
+rect 169 106 174 111
+rect 203 98 208 103
+rect 139 93 144 98
+rect 148 93 153 98
+rect 190 78 195 83
+rect 43 44 48 49
+rect 206 37 211 42
+rect 96 31 101 36
+rect 108 31 113 36
+rect 127 31 132 36
+rect 190 27 195 32
+rect 151 22 156 27
+rect 166 22 171 27
+<< metal4 >>
+rect 95 268 151 273
+rect 117 258 170 263
+rect 175 258 315 263
+rect 140 252 241 254
+rect 140 251 236 252
+rect 42 204 47 208
+rect 42 199 300 204
+rect 100 190 180 193
+rect 194 186 346 190
+rect 47 164 165 169
+rect 205 165 220 170
+rect 100 152 107 157
+rect 131 147 153 151
+rect 170 149 199 155
+rect 179 133 184 137
+rect 215 141 220 165
+rect 180 131 184 133
+rect 180 128 227 131
+rect 234 128 251 131
+rect 48 117 180 122
+rect 101 107 120 112
+rect 144 78 190 82
+rect 153 70 190 74
+rect 195 70 203 74
+rect 48 45 169 48
+rect 48 44 166 45
+rect 161 43 166 44
+rect 171 42 211 44
+rect 171 40 206 42
+rect 101 31 108 36
+rect 137 22 151 27
+<< m345contact >>
+rect 347 218 352 223
+rect 189 186 194 191
+rect 165 164 171 170
+rect 252 149 258 155
+<< m5contact >>
+rect 199 273 204 278
+rect 90 267 95 273
+rect 151 268 156 273
+rect 112 258 117 263
+rect 170 258 175 263
+rect 315 258 320 263
+rect 135 249 140 254
+rect 112 243 117 248
+rect 90 237 95 242
+rect 133 227 138 232
+rect 151 229 156 234
+rect 170 229 175 234
+rect 227 231 232 236
+rect 42 208 47 213
+rect 300 216 305 221
+rect 179 208 184 213
+rect 315 207 320 212
+rect 300 199 305 204
+rect 95 190 100 195
+rect 180 190 185 195
+rect 346 186 352 192
+rect 189 164 194 169
+rect 200 165 205 170
+rect 95 154 100 159
+rect 164 148 170 154
+rect 174 127 180 133
+rect 227 127 234 133
+rect 251 128 257 134
+rect 169 101 174 106
+rect 139 88 144 93
+rect 203 93 208 98
+rect 148 88 153 93
+rect 139 78 144 83
+rect 148 69 153 74
+rect 190 69 195 74
+rect 203 70 208 75
+rect 166 40 171 45
+rect 132 31 137 36
+rect 166 27 171 32
+rect 132 22 137 27
+rect 190 22 195 27
+<< metal5 >>
+rect 200 278 204 282
+rect 90 242 95 267
+rect 112 248 117 258
+rect 135 232 138 249
+rect 151 234 156 268
+rect 170 234 175 258
+rect 180 195 184 208
+rect 189 191 194 192
+rect 95 159 100 190
+rect 189 169 194 186
+rect 200 170 204 273
+rect 227 236 231 240
+rect 165 154 170 164
+rect 165 147 170 148
+rect 174 133 177 137
+rect 227 133 231 231
+rect 300 204 305 216
+rect 315 212 320 258
+rect 348 192 352 218
+rect 253 134 257 149
+rect 174 103 177 127
+rect 139 83 144 88
+rect 148 74 153 88
+rect 203 75 208 93
+rect 132 27 137 31
+rect 166 32 171 40
+rect 190 27 195 69
+use xor_6t  xor_6t_0
+timestamp 1796154773
+transform 1 0 1 0 1 9
+box 0 0 65 65
+use xor_6t  xor_6t_2
+timestamp 1796154773
+transform 1 0 1 0 -1 134
+box 0 0 65 65
+use nand  nand_0
+timestamp 1796154773
+transform 1 0 66 0 1 9
+box 0 0 38 65
+use nand  nand_1
+timestamp 1796154773
+transform 1 0 66 0 -1 134
+box 0 0 38 65
+use inv  inv_0
+timestamp 1796154773
+transform 1 0 104 0 1 9
+box 0 0 30 65
+use oai  oai_0
+timestamp 1796154773
+transform 1 0 104 0 -1 134
+box 0 0 66 65
+use xor_6t  xor_6t_1
+timestamp 1796154773
+transform 1 0 196 0 1 9
+box 0 0 65 65
+use aoi  aoi_0
+timestamp 1796154773
+transform 1 0 134 0 1 9
+box 0 0 62 65
+use xnor_6t  xnor_6t_0
+timestamp 1796154773
+transform 1 0 170 0 -1 134
+box 0 0 66 65
+use xor_6t  xor_6t_3
+timestamp 1796154773
+transform 1 0 0 0 1 129
+box 0 0 65 65
+use nand  nand_2
+timestamp 1796154773
+transform 1 0 65 0 1 129
+box 0 0 38 65
+use inv  inv_1
+timestamp 1796154773
+transform 1 0 103 0 1 129
+box 0 0 30 65
+use aoi  aoi_1
+timestamp 1796154773
+transform 1 0 133 0 1 129
+box 0 0 62 65
+use xor_6t  xor_6t_4
+timestamp 1796154773
+transform 1 0 195 0 1 129
+box 0 0 65 65
+use xor_6t  xor_6t_5
+timestamp 1796154773
+transform 1 0 0 0 -1 254
+box 0 0 65 65
+use nand  nand_3
+timestamp 1796154773
+transform 1 0 65 0 -1 254
+box 0 0 38 65
+use nor  nor_0
+timestamp 1796154773
+transform 1 0 103 0 -1 254
+box 0 0 38 65
+use aoi  aoi_2
+timestamp 1796154773
+transform 1 0 195 0 -1 254
+box 0 0 62 65
+use oai  oai_1
+timestamp 1796154773
+transform 1 0 135 0 -1 254
+box 0 0 66 65
+use inv  inv_2
+timestamp 1796154773
+transform 1 0 260 0 -1 254
+box 0 0 30 65
+use xnor_6t  xnor_6t_1
+timestamp 1796154773
+transform 1 0 290 0 -1 254
+box 0 0 66 65
+<< end >>

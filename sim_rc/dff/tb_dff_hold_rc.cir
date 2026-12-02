@@ -1,0 +1,39 @@
+* TSPC DFF -- hold time (Part I Q4): D=0 at the edge, returns to 1 'toff' after it; Q must keep 0
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* Clock 250 MHz, 100 ps edges; Q drives the assignment's 20/10 lambda inverter. Times at 50% Vdd.
+.include dff_postRC.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)   ; rising edges at 1.05n, 5.05n, 9.05n (50%)
+Mlp ld out Vdd Vdd pfet w=20 l=2      ; load inverter
+Mln ld out Gnd Gnd nfet w=10 l=2
+.param toff=1n
+VD d 0 PWL(0 1.8 4.5n 1.8 4.6n 0 '5.05n+toff-50p' 0 '5.05n+toff+50p' 1.8)   ; D=0 from 4.55n, returns to 1 'toff' AFTER the edge
+
+.control
+* sweep: tcq grows as toff shrinks; hold time = smallest toff with tcq <= 1.1 x tcq(toff=1ns)
+foreach off -300p -100p -50p -20p 0p 10p 20p 30p 40p 45p 50p 55p 60p 65p 70p 75p 80p 90p 100p 150p 300p
+  alterparam toff = $off
+  reset
+  tran 2p 8n 0 5p
+  meas tran qend FIND v(out) AT=7.9n
+  if qend < 0.9
+    meas tran tcq TRIG v(clk) VAL=0.9 RISE=2 TARG v(out) VAL=0.9 FALL=1 TD=4.5n
+    echo "hold toff = $off   tcq = $&tcq"
+  else
+    echo "hold toff = $off   FAILED"
+  end
+end
+* re-run three cases for the plot: far from the edge, at the post-layout boundary, just failing
+destroy all
+foreach off 300p 70p 40p
+  alterparam toff = $off
+  reset
+  tran 2p 8n 0 5p
+end
+setplot tran1
+set curplottitle = Ojaswin-Mahajan-2026122002-Q4-dff-hold-postlayout-RC
+plot tran1.v(clk) tran1.v(d)+2 tran2.v(d)+2 tran3.v(d)+2 tran1.v(out)+4 tran2.v(out)+4 tran3.v(out)+4
+.endc
+.end

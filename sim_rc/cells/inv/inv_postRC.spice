@@ -1,0 +1,28 @@
+* R+C extraction of inv_tap: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 out.t1 in1 Gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=20 ps=18
+M1001 out.t0 in1 Vdd Vdd pfet w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+R0 out.n1 out 2.84
+R1 out out.t0 8.796
+R2 out out.t1 11.151
+RL0 u/in1 in1 1m
+RL1 u/out out 1m
+C0 in1 out.t0 0.0149fF
+C1 in1 out.t1 0.0048fF
+C2 in1 out 0.0499fF
+C3 in1 out.n1 0.0104fF
+C4 in1 Vdd 0.0900fF
+C5 out.t0 Vdd 0.0260fF
+C6 out.t1 Vdd 0.0085fF
+C7 out Vdd 0.0872fF
+C8 out.n1 Vdd 0.0183fF
+C9 out.t0 Gnd 0.0260fF
+C10 out.t1 Gnd 0.0085fF
+C11 out Gnd 0.0872fF
+C12 out.n1 Gnd 0.0183fF
+C13 in1 Gnd 0.3000fF
+C14 Vdd Gnd 0.6400fF

@@ -1,0 +1,23 @@
+* Carry-gating cell (transmission-gate mux + pull-down) -- Part II Q2
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* y = a when simd=0 (8-bit mode), y = 0 when simd=1 (dual 4-bit). Load: 20/10 lambda inverter.
+.include cgate_postRC.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Va a 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)
+Vsimd simd 0 PWL(0 0 5n 0 5.1n 1.8)   ; 8-bit mode until 5n, then dual 4-bit
+Mlp ld y Vdd Vdd pfet w=20 l=2
+Mln ld y Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 9n 0 5p
+meas tran tplh TRIG v(a) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 RISE=1
+meas tran tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 FALL=1
+meas tran y_max_mode1 MAX v(y) FROM=5.5n TO=9n
+let tpd = (tplh+tphl)/2
+print tpd y_max_mode1
+set curplottitle = Ojaswin-Mahajan-2026122002-PartII-Q2-cgate-postlayout-RC
+plot v(simd) v(a)+2 v(y)+4
+.endc
+.end

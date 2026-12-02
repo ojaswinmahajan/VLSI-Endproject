@@ -1,0 +1,150 @@
+* R+C extraction of dff: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 a_9_8.t0 a_6_30.t2 a_2_8.t0 Gnd nfet w=4 l=2
++  ad=44 pd=30 as=20 ps=18
+M1001 out.t0 a_55_37.t2 Vdd Vdd pfet w=20 l=2
++  ad=100 pd=50 as=300 ps=130
+M1002 Gnd clk a_9_8.t1 Gnd nfet w=4 l=2
++  ad=106 pd=74 as=0 ps=0
+M1003 a_2_8.t1 clk Vdd Vdd pfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1004 a_6_30.t1 d Gnd Gnd nfet w=4 l=2
++  ad=24 pd=20 as=0 ps=0
+M1005 a_55_37.t1 clk a_62_8.t1 Gnd nfet w=4 l=2
++  ad=28 pd=22 as=28 ps=22
+M1006 Vdd d a_22_37.n0 Vdd pfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1007 out a_55_37.t3 Gnd Gnd nfet w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1008 Vdd a_2_8.t2 a_55_37.n2 Vdd pfet w=10 l=2
++  ad=0 pd=0 as=50 ps=30
+M1009 a_22_37.t0 clk a_6_30.t0 Vdd pfet w=10 l=2
++  ad=0 pd=0 as=110 ps=42
+M1010 a_62_8.t0 a_2_8.t3 Gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+R0 a_22_37.t0 a_22_37.n0 6.75
+R1 a_62_8.t0 a_62_8.t1 11.725
+R2 out.t0 out 15.971
+R3 a_55_37.n1 a_55_37.n0 5.58
+R4 a_55_37.n2 a_55_37.n1 9.2
+R5 a_55_37.n1 a_55_37.t1 14.615
+R6 a_55_37.n0 a_55_37.t3 33.366
+R7 a_55_37.n0 a_55_37.t2 75.716
+R8 a_9_8.t0 a_9_8.t1 18.425
+R9 a_2_8.t1 a_2_8.n0 11.5
+R10 a_2_8.n0 a_2_8.t0 12.485
+R11 a_2_8.n0 a_2_8.t2 40.45
+R12 a_2_8.t2 a_2_8.t3 123.2
+R13 a_6_30.n0 a_6_30.t1 18.72
+R14 a_6_30.n0 a_6_30.t2 21.816
+R15 a_6_30.t0 a_6_30.n0 67.323
+C0 clk d 0.1200fF
+C1 Vdd a_2_8.t3 0.0170fF
+C2 Vdd a_2_8.t2 0.0256fF
+C3 Vdd a_2_8.t0 0.0190fF
+C4 Vdd a_2_8.n0 0.2515fF
+C5 Vdd a_2_8.t1 0.0369fF
+C6 a_6_30.t1 d 0.0118fF
+C7 a_6_30.n0 d 0.0330fF
+C8 a_6_30.t0 d 0.0352fF
+C9 clk a_6_30.t1 0.0207fF
+C10 clk a_6_30.n0 0.0578fF
+C11 clk a_6_30.t0 0.0616fF
+C12 Gnd d 0.0200fF
+C13 Gnd clk 0.0500fF
+C14 a_55_37.t1 clk 0.0111fF
+C15 a_55_37.t2 clk 0.0207fF
+C16 a_55_37.t3 clk 0.0080fF
+C17 a_55_37.n0 clk 0.0305fF
+C18 a_55_37.n1 clk 0.1700fF
+C19 a_55_37.n2 clk 0.0297fF
+C20 out Gnd 0.0591fF
+C21 out.t0 Gnd 0.0809fF
+C22 out a_55_37.t2 0.0017fF
+C23 out a_55_37.n0 0.0025fF
+C24 out a_55_37.n1 0.0140fF
+C25 out a_55_37.n2 0.0024fF
+C26 out.t0 a_55_37.t1 0.0012fF
+C27 out.t0 a_55_37.t2 0.0023fF
+C28 out.t0 a_55_37.n0 0.0034fF
+C29 out.t0 a_55_37.n1 0.0191fF
+C30 out.t0 a_55_37.n2 0.0033fF
+C31 Gnd a_6_30.t1 0.0251fF
+C32 Gnd a_6_30.n0 0.0701fF
+C33 Gnd a_6_30.t0 0.0747fF
+C34 a_2_8.t3 d 0.0039fF
+C35 a_2_8.t2 d 0.0059fF
+C36 a_2_8.t0 d 0.0043fF
+C37 a_2_8.n0 d 0.0575fF
+C38 a_2_8.t1 d 0.0084fF
+C39 Vdd d 0.3800fF
+C40 clk a_2_8.t3 0.0282fF
+C41 clk a_2_8.t2 0.0425fF
+C42 clk a_2_8.t0 0.0314fF
+C43 clk a_2_8.n0 0.4168fF
+C44 clk a_2_8.t1 0.0611fF
+C45 Vdd clk 0.6500fF
+C46 a_55_37.t1 Gnd 0.0091fF
+C47 a_55_37.t2 Gnd 0.0168fF
+C48 a_55_37.t3 Gnd 0.0065fF
+C49 a_55_37.n0 Gnd 0.0248fF
+C50 a_55_37.n1 Gnd 0.1385fF
+C51 a_55_37.n2 Gnd 0.0242fF
+C52 Vdd out 0.1183fF
+C53 Vdd out.t0 0.1617fF
+C54 a_6_30.t1 a_2_8.n0 0.0668fF
+C55 a_6_30.n0 a_2_8.t2 0.0190fF
+C56 a_6_30.n0 a_2_8.t0 0.0140fF
+C57 a_6_30.n0 a_2_8.n0 0.1864fF
+C58 a_6_30.n0 a_2_8.t1 0.0273fF
+C59 a_6_30.t0 a_2_8.t3 0.0135fF
+C60 a_6_30.t0 a_2_8.t2 0.0202fF
+C61 a_6_30.t0 a_2_8.t0 0.0150fF
+C62 a_6_30.t0 a_2_8.n0 0.1987fF
+C63 a_6_30.t0 a_2_8.t1 0.0291fF
+C64 Vdd a_6_30.t1 0.0148fF
+C65 Vdd a_6_30.n0 0.0413fF
+C66 Vdd a_6_30.t0 0.0440fF
+C67 Gnd a_2_8.t3 0.0039fF
+C68 Gnd a_2_8.t2 0.0059fF
+C69 Gnd a_2_8.t0 0.0043fF
+C70 Gnd a_2_8.n0 0.0575fF
+C71 Gnd a_2_8.t1 0.0084fF
+C72 a_55_37.t1 a_2_8.n0 0.0129fF
+C73 a_55_37.t2 a_2_8.n0 0.0240fF
+C74 a_55_37.t3 a_2_8.n0 0.0093fF
+C75 a_55_37.n0 a_2_8.n0 0.0353fF
+C76 a_55_37.n1 a_2_8.t3 0.0134fF
+C77 a_55_37.n1 a_2_8.t2 0.0201fF
+C78 a_55_37.n1 a_2_8.t0 0.0148fF
+C79 a_55_37.n1 a_2_8.n0 0.1970fF
+C80 a_55_37.n1 a_2_8.t1 0.0289fF
+C81 a_55_37.n2 a_2_8.n0 0.0344fF
+C82 Vdd a_55_37.t1 0.0041fF
+C83 Vdd a_55_37.t2 0.0077fF
+C84 Vdd a_55_37.t3 0.0030fF
+C85 Vdd a_55_37.n0 0.0113fF
+C86 Vdd a_55_37.n1 0.0630fF
+C87 Vdd a_55_37.n2 0.0110fF
+C88 Gnd 0 0.2700fF
+C89 out 0 0.0465fF
+C90 out.t0 0 0.0635fF
+C91 a_6_30.t1 0 0.0355fF
+C92 a_6_30.n0 0 0.0990fF
+C93 a_6_30.t0 0 0.1055fF
+C94 a_2_8.t3 0 0.0156fF
+C95 a_2_8.t2 0 0.0234fF
+C96 a_2_8.t0 0 0.0173fF
+C97 a_2_8.n0 0 0.2300fF
+C98 a_2_8.t1 0 0.0337fF
+C99 a_55_37.t1 0 0.0107fF
+C100 a_55_37.t2 0 0.0199fF
+C101 a_55_37.t3 0 0.0077fF
+C102 a_55_37.n0 0 0.0294fF
+C103 a_55_37.n1 0 0.1637fF
+C104 a_55_37.n2 0 0.0286fF
+C105 d 0 0.1200fF
+C106 clk 0 0.3800fF
+C107 Vdd 0 3.9700fF

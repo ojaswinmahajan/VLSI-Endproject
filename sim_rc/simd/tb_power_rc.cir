@@ -1,0 +1,60 @@
+* 8-bit adder -- average power over 10 cycles at fmax (Part II Q4b/Q4c)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* fmax period T = tcq + tpd,max(8-bit baseline) + tsetup = 196.3 + 1270.2 + 120 = 1586 ps (R+C numbers, see RESULTS.md).
+* Identical input activity for every run: A=0xFF, B=0x00, Cin0 toggles once per cycle.
+* EDP = Pavg * tpd^2 with this design's own post-layout tpd,max.
+* Pick ONE netlist:
+*.include base8_postRC.spice
+.include simd8_postRC.spice
+.include ../models/magic_models.lib
+
+.param T=1586p
+Vdd Vdd 0 1.8
+Vsimd simd 0 0
+Vcin cin 0 PULSE(0 1.8 '0.5*T' 100p 100p 'T-100p' '2*T')   ; one transition per cycle
+Va0 a0 0 1.8
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Va4 a4 0 1.8
+Va5 a5 0 1.8
+Va6 a6 0 1.8
+Va7 a7 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+Vb4 b4 0 0
+Vb5 b5 0 0
+Vb6 b6 0 0
+Vb7 b7 0 0
+Mlps0 ld_s0 s0 Vdd Vdd pfet w=20 l=2
+Mlns0 ld_s0 s0 Gnd Gnd nfet w=10 l=2
+Mlps1 ld_s1 s1 Vdd Vdd pfet w=20 l=2
+Mlns1 ld_s1 s1 Gnd Gnd nfet w=10 l=2
+Mlps2 ld_s2 s2 Vdd Vdd pfet w=20 l=2
+Mlns2 ld_s2 s2 Gnd Gnd nfet w=10 l=2
+Mlps3 ld_s3 s3 Vdd Vdd pfet w=20 l=2
+Mlns3 ld_s3 s3 Gnd Gnd nfet w=10 l=2
+Mlps4 ld_s4 s4 Vdd Vdd pfet w=20 l=2
+Mlns4 ld_s4 s4 Gnd Gnd nfet w=10 l=2
+Mlps5 ld_s5 s5 Vdd Vdd pfet w=20 l=2
+Mlns5 ld_s5 s5 Gnd Gnd nfet w=10 l=2
+Mlps6 ld_s6 s6 Vdd Vdd pfet w=20 l=2
+Mlns6 ld_s6 s6 Gnd Gnd nfet w=10 l=2
+Mlps7 ld_s7 s7 Vdd Vdd pfet w=20 l=2
+Mlns7 ld_s7 s7 Gnd Gnd nfet w=10 l=2
+Mlpcout ld_cout cout Vdd Vdd pfet w=20 l=2
+Mlncout ld_cout cout Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 20618p 0 5p
+meas tran iavg AVG i(Vdd) FROM=3172p TO=19032p   ; 10 cycles
+let tpd = 1364.3p   ; R+C tpd,max of the design simulated: simd8 mode0 1364.3p, base8 1270.2p, simd8 mode1 (Vsimd = 1.8) 688.1p
+let pavg = -1.8*iavg
+let edp = pavg*tpd*tpd
+print pavg edp
+set curplottitle = Ojaswin-Mahajan-2026122002-PartII-Q4b-simd8-mode0-postlayout-RC
+plot v(cin) v(s7)+2 v(cout)+4 -i(Vdd)*1000
+.endc
+.end

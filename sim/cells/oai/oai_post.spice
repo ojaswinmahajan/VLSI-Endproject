@@ -1,0 +1,35 @@
+* SPICE3 file created from oai_tap.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 y a u/a_22_14# Gnd nfet w=8 l=2
++  ad=96 pd=40 as=152 ps=70
+M1001 u/a_36_37# a y Vdd pfet w=20 l=2
++  ad=240 pd=64 as=240 ps=64
+M1002 u/a_22_14# b y Gnd nfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 u/a_22_14# c Gnd Gnd nfet w=8 l=2
++  ad=0 pd=0 as=88 ps=38
+M1004 Vdd b u/a_36_37# Vdd pfet w=20 l=2
++  ad=360 pd=116 as=0 ps=0
+M1005 y c Vdd Vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 b u/a_22_14# 0.02fF
+C1 u/a_22_14# y 0.16fF
+C2 Gnd u/a_22_14# 0.41fF
+C3 Vdd a 0.23fF
+C4 b a 0.10fF
+C5 a y 0.18fF
+C6 Vdd c 0.23fF
+C7 a u/a_22_14# 0.02fF
+C8 b Vdd 0.23fF
+C9 Vdd y 0.13fF
+C10 c y 0.03fF
+C11 b y 0.13fF
+C12 u/a_22_14# 0 0.12fF
+C13 Gnd 0 0.25fF
+C14 y 0 0.24fF
+C15 b 0 0.13fF
+C16 a 0 0.13fF
+C17 c 0 0.13fF
+C18 Vdd 0 2.78fF

@@ -1,0 +1,26 @@
+* SPICE3 file created from nor_tap.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Gnd in2 out Gnd nfet w=4 l=2
++  ad=40 pd=36 as=24 ps=20
+M1001 u/a_16_35# in1 Vdd Vdd pfet w=20 l=2
++  ad=120 pd=52 as=100 ps=50
+M1002 out in2 u/a_16_35# Vdd pfet w=20 l=2
++  ad=100 pd=50 as=0 ps=0
+M1003 out in1 Gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 out Gnd 0.12fF
+C1 in2 in1 0.11fF
+C2 Vdd in2 0.10fF
+C3 in2 Gnd 0.05fF
+C4 in2 out 0.20fF
+C5 Vdd in1 0.10fF
+C6 Gnd in1 0.05fF
+C7 out in1 0.07fF
+C8 Vdd out 0.19fF
+C9 Gnd 0 0.17fF
+C10 out 0 0.07fF
+C11 in2 0 0.29fF
+C12 in1 0 0.29fF
+C13 Vdd 0 1.88fF

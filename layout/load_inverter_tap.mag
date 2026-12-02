@@ -1,0 +1,27 @@
+magic
+tech scmos
+timestamp 1796164722
+<< nwell >>
+rect 26 29 41 68
+<< psubstratepcontact >>
+rect 33 0 38 5
+<< nsubstratencontact >>
+rect 33 60 38 65
+<< metal1 >>
+rect 24 60 33 65
+rect 38 60 41 65
+rect 24 0 33 5
+rect 38 0 41 5
+<< metal2 >>
+rect 10 24 13 27
+rect 19 23 22 26
+use load_inverter  u
+timestamp 1796164722
+transform 1 0 0 0 1 0
+box 0 0 30 65
+<< labels >>
+rlabel metal2 11 25 11 25 0 in1
+rlabel metal2 20 24 20 24 0 out
+rlabel space 1 61 1 61 0 Vdd
+rlabel space 1 2 1 2 0 Gnd
+<< end >>

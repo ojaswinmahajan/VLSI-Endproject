@@ -1,0 +1,85 @@
+magic
+tech scmos
+timestamp 1796165640
+<< metal1 >>
+rect 5 70 8 73
+rect 5 10 8 13
+<< metal2 >>
+rect 11 517 14 520
+rect 279 518 282 521
+rect 333 511 336 514
+rect 238 449 241 452
+rect 11 443 14 446
+rect 12 397 15 400
+rect 213 391 216 394
+rect 239 329 242 332
+rect 12 323 15 326
+rect 11 227 14 230
+rect 333 221 336 224
+rect 238 159 241 162
+rect 11 153 14 156
+rect 12 107 15 110
+rect 213 101 216 104
+rect 239 39 242 42
+rect 12 33 15 36
+rect 176 18 179 21
+<< metal3 >>
+rect 57 514 60 517
+rect 57 446 60 449
+rect 58 394 61 397
+rect 58 326 61 329
+rect 57 224 60 227
+rect 57 156 60 159
+rect 58 104 61 107
+rect 58 36 61 39
+<< m234contact >>
+rect 175 302 180 307
+rect 278 232 283 237
+<< metal4 >>
+rect 180 289 278 292
+<< m5contact >>
+rect 175 297 180 302
+rect 175 288 180 293
+rect 278 288 283 293
+rect 278 237 283 242
+<< metal5 >>
+rect 176 293 179 297
+rect 279 242 282 288
+use cla4  cla1
+timestamp 1796165640
+transform 1 0 0 0 1 290
+box 0 8 358 286
+use cla4  cla0
+timestamp 1796165640
+transform 1 0 0 0 1 0
+box 0 8 358 286
+<< labels >>
+rlabel metal2 13 34 13 34 0 a0
+rlabel metal2 13 324 13 324 0 a4
+rlabel metal2 13 108 13 108 0 a1
+rlabel metal2 13 398 13 398 0 a5
+rlabel metal2 12 154 12 154 0 a2
+rlabel metal2 12 444 12 444 0 a6
+rlabel metal2 12 228 12 228 0 a3
+rlabel metal2 12 518 12 518 0 a7
+rlabel metal3 59 37 59 37 0 b0
+rlabel metal3 59 327 59 327 0 b4
+rlabel metal3 59 105 59 105 0 b1
+rlabel metal3 59 395 59 395 0 b5
+rlabel metal3 58 157 58 157 0 b2
+rlabel metal3 58 447 58 447 0 b6
+rlabel metal3 58 225 58 225 0 b3
+rlabel metal3 58 515 58 515 0 b7
+rlabel metal2 240 40 240 40 0 s0
+rlabel metal2 240 330 240 330 0 s4
+rlabel metal2 214 102 214 102 0 s1
+rlabel metal2 214 392 214 392 0 s5
+rlabel metal2 239 160 239 160 0 s2
+rlabel metal2 239 450 239 450 0 s6
+rlabel metal2 334 222 334 222 0 s3
+rlabel metal2 334 512 334 512 0 s7
+rlabel metal2 177 19 177 19 0 cin
+rlabel metal2 280 519 280 519 0 cout
+rlabel metal1 6 71 6 71 0 Vdd
+rlabel metal1 6 11 6 11 0 Gnd
+<< end >>

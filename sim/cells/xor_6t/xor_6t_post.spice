@@ -1,0 +1,34 @@
+* SPICE3 file created from xor_6t_tap.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 b a_bar y Gnd nfet w=6 l=2
++  ad=30 pd=22 as=54 ps=30
+M1001 y b a_bar Gnd nfet w=6 l=2
++  ad=0 pd=0 as=50 ps=40
+M1002 a_bar a Gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=20 ps=18
+M1003 b a y Vdd pfet w=15 l=2
++  ad=75 pd=40 as=135 ps=48
+M1004 y b a Vdd pfet w=15 l=2
++  ad=0 pd=0 as=75 ps=40
+M1005 a_bar a Vdd Vdd pfet w=10 l=2
++  ad=50 pd=30 as=70 ps=34
+C0 Gnd a 0.05fF
+C1 Vdd y 0.08fF
+C2 y a_bar 0.09fF
+C3 Vdd a 0.92fF
+C4 b y 0.42fF
+C5 a_bar a 0.06fF
+C6 b a 0.07fF
+C7 Gnd a_bar 0.41fF
+C8 Vdd a_bar 0.10fF
+C9 Vdd b 0.22fF
+C10 y a 0.18fF
+C11 b a_bar 0.11fF
+C12 Gnd 0 0.24fF
+C13 y 0 0.09fF
+C14 a_bar 0 0.44fF
+C15 b 0 0.24fF
+C16 a 0 0.30fF
+C17 Vdd 0 2.75fF

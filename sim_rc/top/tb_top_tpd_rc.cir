@@ -1,0 +1,50 @@
+* Registered 4-bit CLA (cla_dff layout) -- worst-case CLA delay inside the registered adder (Part I Q9)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+.include cla_dff_postRC.spice
+.include ../models/magic_models.lib
+
+.param T=4000p
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p '0.5*T-100p' 'T')   ; rising edges (50%) at 1.05n + k*T
+Va0 a0 0 PWL(0.0000n 1.8 11.0000n 1.8 11.1000n 0 15.0000n 0 15.1000n 1.8 19.0000n 1.8 19.1000n 0)
+Va1 a1 0 PWL(0.0000n 1.8)
+Va2 a2 0 PWL(0.0000n 1.8)
+Va3 a3 0 PWL(0.0000n 1.8)
+Vb0 b0 0 PWL(0.0000n 0)
+Vb1 b1 0 PWL(0.0000n 0)
+Vb2 b2 0 PWL(0.0000n 0)
+Vb3 b3 0 PWL(0.0000n 0)
+Vc0 c0 0 PWL(0.0000n 0 3.0000n 0 3.1000n 1.8 7.0000n 1.8 7.1000n 0 11.0000n 0 11.1000n 1.8)
+* tpd is measured from the 50% point of the launching flop's Q to the 50% point of each
+* CLA output (= D pin of its output flop). Launch 1: c0 flop Q (PDF vector A=1111,B=0000,
+* c0 0->1 then 1->0).  Launch 2: a0 flop Q (A=1110->1111->1110, B=0000, c0=1) = true worst case.
+
+.control
+tran 2p 30n 0 5p
+meas tran t_c0r_s0 TRIG v(dff_c0/out) VAL=0.9 RISE=1 TD=4n TARG v(dff_4/d) VAL=0.9 CROSS=1 TD=4n
+meas tran t_c0r_s1 TRIG v(dff_c0/out) VAL=0.9 RISE=1 TD=4n TARG v(dff_s1/d) VAL=0.9 CROSS=1 TD=4n
+meas tran t_c0r_s2 TRIG v(dff_c0/out) VAL=0.9 RISE=1 TD=4n TARG v(dff_s2/d) VAL=0.9 CROSS=1 TD=4n
+meas tran t_c0r_s3 TRIG v(dff_c0/out) VAL=0.9 RISE=1 TD=4n TARG v(dff_s3/d) VAL=0.9 CROSS=1 TD=4n
+meas tran t_c0r_cout TRIG v(dff_c0/out) VAL=0.9 RISE=1 TD=4n TARG v(dff_cout/d) VAL=0.9 CROSS=1 TD=4n
+meas tran t_c0f_s0 TRIG v(dff_c0/out) VAL=0.9 FALL=1 TD=8n TARG v(dff_4/d) VAL=0.9 CROSS=1 TD=8n
+meas tran t_c0f_s1 TRIG v(dff_c0/out) VAL=0.9 FALL=1 TD=8n TARG v(dff_s1/d) VAL=0.9 CROSS=1 TD=8n
+meas tran t_c0f_s2 TRIG v(dff_c0/out) VAL=0.9 FALL=1 TD=8n TARG v(dff_s2/d) VAL=0.9 CROSS=1 TD=8n
+meas tran t_c0f_s3 TRIG v(dff_c0/out) VAL=0.9 FALL=1 TD=8n TARG v(dff_s3/d) VAL=0.9 CROSS=1 TD=8n
+meas tran t_c0f_cout TRIG v(dff_c0/out) VAL=0.9 FALL=1 TD=8n TARG v(dff_cout/d) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0r_s0 TRIG v(dff_0/out) VAL=0.9 RISE=1 TD=16n TARG v(dff_4/d) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a0r_s1 TRIG v(dff_0/out) VAL=0.9 RISE=1 TD=16n TARG v(dff_s1/d) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a0r_s2 TRIG v(dff_0/out) VAL=0.9 RISE=1 TD=16n TARG v(dff_s2/d) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a0r_s3 TRIG v(dff_0/out) VAL=0.9 RISE=1 TD=16n TARG v(dff_s3/d) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a0r_cout TRIG v(dff_0/out) VAL=0.9 RISE=1 TD=16n TARG v(dff_cout/d) VAL=0.9 CROSS=1 TD=16n
+meas tran t_a0f_s0 TRIG v(dff_0/out) VAL=0.9 FALL=1 TD=20n TARG v(dff_4/d) VAL=0.9 CROSS=1 TD=20n
+meas tran t_a0f_s1 TRIG v(dff_0/out) VAL=0.9 FALL=1 TD=20n TARG v(dff_s1/d) VAL=0.9 CROSS=1 TD=20n
+meas tran t_a0f_s2 TRIG v(dff_0/out) VAL=0.9 FALL=1 TD=20n TARG v(dff_s2/d) VAL=0.9 CROSS=1 TD=20n
+meas tran t_a0f_s3 TRIG v(dff_0/out) VAL=0.9 FALL=1 TD=20n TARG v(dff_s3/d) VAL=0.9 CROSS=1 TD=20n
+meas tran t_a0f_cout TRIG v(dff_0/out) VAL=0.9 FALL=1 TD=20n TARG v(dff_cout/d) VAL=0.9 CROSS=1 TD=20n
+compose allt values $&t_c0r_s0 $&t_c0r_s1 $&t_c0r_s2 $&t_c0r_s3 $&t_c0r_cout $&t_c0f_s0 $&t_c0f_s1 $&t_c0f_s2 $&t_c0f_s3 $&t_c0f_cout $&t_a0r_s0 $&t_a0r_s1 $&t_a0r_s2 $&t_a0r_s3 $&t_a0r_cout $&t_a0f_s0 $&t_a0f_s1 $&t_a0f_s2 $&t_a0f_s3 $&t_a0f_cout
+let tpd_max = vecmax(allt)
+print tpd_max
+set curplottitle = Ojaswin-Mahajan-2026122002-Q9-top-tpd-postlayout-RC
+plot v(clk) v(dff_c0/out)+2 v(dff_0/out)+4 v(dff_s3/d)+6 v(dff_cout/d)+8
+.endc
+.end

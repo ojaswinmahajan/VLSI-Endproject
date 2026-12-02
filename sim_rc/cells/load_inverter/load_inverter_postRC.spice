@@ -1,0 +1,28 @@
+* R+C extraction of load_inverter_tap: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 out.t1 in1 Vdd Vdd pfet w=20 l=2
++  ad=100 pd=50 as=100 ps=50
+M1001 out.t0 in1 Gnd Gnd nfet w=10 l=2
++  ad=50 pd=30 as=50 ps=30
+R0 out.n1 out 2.84
+R1 out out.t1 7.771
+R2 out out.t0 8.196
+RL0 u/in1 in1 1m
+RL1 u/out out 1m
+C0 out.t1 Vdd 0.0703fF
+C1 out.t0 Vdd 0.0317fF
+C2 out Vdd 0.1555fF
+C3 out.n1 Vdd 0.0225fF
+C4 in1 out.t1 0.0201fF
+C5 in1 out.t0 0.0090fF
+C6 in1 out 0.0444fF
+C7 in1 out.n1 0.0064fF
+C8 in1 Vdd 0.0900fF
+C9 out.t1 Gnd 0.0628fF
+C10 out.t0 Gnd 0.0283fF
+C11 out Gnd 0.1389fF
+C12 out.n1 Gnd 0.0201fF
+C13 in1 Gnd 0.2700fF
+C14 Vdd Gnd 0.6400fF

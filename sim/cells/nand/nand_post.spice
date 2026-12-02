@@ -1,0 +1,25 @@
+* SPICE3 file created from nand_tap.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Vdd in2 out Vdd pfet w=10 l=2
++  ad=100 pd=60 as=60 ps=32
+M1001 u/a_16_11# in1 Gnd Gnd nfet w=8 l=2
++  ad=48 pd=28 as=40 ps=26
+M1002 out in1 Vdd Vdd pfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 out in2 u/a_16_11# Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+C0 in1 Gnd 0.04fF
+C1 Vdd in1 0.10fF
+C2 in1 in2 0.11fF
+C3 out Gnd 0.03fF
+C4 Vdd out 0.25fF
+C5 out in2 0.20fF
+C6 out in1 0.07fF
+C7 Vdd in2 0.30fF
+C8 Gnd 0 0.15fF
+C9 out 0 0.21fF
+C10 in2 0 0.15fF
+C11 in1 0 0.29fF
+C12 Vdd 0 1.72fF

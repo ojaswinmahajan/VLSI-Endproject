@@ -1,0 +1,55 @@
+* SPICE3 file created from dff.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_9_8# a_6_30# a_2_8# Gnd nfet w=4 l=2
++  ad=44 pd=30 as=20 ps=18
+M1001 out a_55_37# Vdd Vdd pfet w=20 l=2
++  ad=100 pd=50 as=300 ps=130
+M1002 Gnd clk a_9_8# Gnd nfet w=4 l=2
++  ad=106 pd=74 as=0 ps=0
+M1003 a_2_8# clk Vdd Vdd pfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1004 a_6_30# d Gnd Gnd nfet w=4 l=2
++  ad=24 pd=20 as=0 ps=0
+M1005 a_55_37# clk a_62_8# Gnd nfet w=4 l=2
++  ad=28 pd=22 as=28 ps=22
+M1006 Vdd d a_22_37# Vdd pfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1007 out a_55_37# Gnd Gnd nfet w=10 l=2
++  ad=50 pd=30 as=0 ps=0
+M1008 Vdd a_2_8# a_55_37# Vdd pfet w=10 l=2
++  ad=0 pd=0 as=50 ps=30
+M1009 a_22_37# clk a_6_30# Vdd pfet w=10 l=2
++  ad=0 pd=0 as=110 ps=42
+M1010 a_62_8# a_2_8# Gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 clk a_2_8# 0.58fF
+C1 a_55_37# clk 0.27fF
+C2 a_6_30# a_2_8# 0.59fF
+C3 Vdd d 0.38fF
+C4 a_6_30# clk 0.14fF
+C5 d a_2_8# 0.08fF
+C6 Gnd a_2_8# 0.08fF
+C7 Gnd out 0.14fF
+C8 Gnd a_55_37# 0.22fF
+C9 d clk 0.12fF
+C10 d a_6_30# 0.08fF
+C11 Vdd a_2_8# 0.35fF
+C12 Gnd clk 0.05fF
+C13 Vdd out 0.28fF
+C14 Vdd a_55_37# 0.10fF
+C15 Gnd a_6_30# 0.17fF
+C16 Vdd clk 0.65fF
+C17 Vdd a_6_30# 0.10fF
+C18 a_55_37# a_2_8# 0.39fF
+C19 out a_55_37# 0.05fF
+C20 Gnd d 0.02fF
+C21 Gnd 0 0.27fF
+C22 out 0 0.11fF
+C23 a_6_30# 0 0.24fF
+C24 a_2_8# 0 0.32fF
+C25 a_55_37# 0 0.26fF
+C26 d 0 0.12fF
+C27 clk 0 0.38fF
+C28 Vdd 0 3.97fF

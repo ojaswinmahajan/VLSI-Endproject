@@ -1,0 +1,22 @@
+* Inverter (Wn/Wp = 4/10 lambda) -- worst-case delay testbench (Part I Q3)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* in1 toggles
+* Load: the assignment's 20/10 lambda inverter. Input edges 100 ps. Delays at 50% Vdd.
+.include inv_postRC.spice
+.include ../../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vin1 in1 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)   ; toggling input (worst case)
+Mlp ld out Vdd Vdd pfet w=20 l=2      ; load inverter
+Mln ld out Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 5n
+meas tran tphl TRIG v(in1) VAL=0.9 RISE=1 TARG v(out) VAL=0.9 FALL=1
+meas tran tplh TRIG v(in1) VAL=0.9 FALL=1 TARG v(out) VAL=0.9 RISE=1
+let tpd = (tplh+tphl)/2
+print tpd
+set curplottitle = Ojaswin-Mahajan-2026122002-Q3-inv-postlayout-RC
+plot v(in1) v(out)
+.endc
+.end

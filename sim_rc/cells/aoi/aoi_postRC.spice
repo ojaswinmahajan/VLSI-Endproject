@@ -1,0 +1,94 @@
+* R+C extraction of aoi_tap: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 a_20_37.t0 b Vdd Vdd pfet w=20 l=2
++  ad=380 pd=118 as=200 ps=60
+M1001 y.t2 c Gnd Gnd nfet w=8 l=2
++  ad=96 pd=40 as=128 ps=64
+M1002 a_20_37.t2 c y.t1 Vdd pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1003 a_34_14.t1 a y.t0 Gnd nfet w=8 l=2
++  ad=80 pd=36 as=0 ps=0
+M1004 Gnd b a_34_14.t0 Gnd nfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 Vdd a a_20_37.t1 Vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+R0 a_34_14.t0 a_34_14.t1 8.375
+R1 y y.n1 3.592
+R2 y.n0 y.t0 4.187
+R3 y.n0 y.t2 5.862
+R4 y.n1 y.n0 6.16
+R5 y.n1 y.t1 9.615
+R6 a_20_37.n0 a_20_37.t1 1.875
+R7 a_20_37.n0 a_20_37.t2 2.625
+R8 a_20_37.t0 a_20_37.n0 15.508
+RL0 u/y y 1m
+RL1 u/b b 1m
+RL2 u/a a 1m
+RL3 u/c c 1m
+C0 y.t0 a 0.0019fF
+C1 y.t2 a 0.0027fF
+C2 y.n0 a 0.0046fF
+C3 y.t1 a 0.0151fF
+C4 y.n1 a 0.0316fF
+C5 y a 0.0041fF
+C6 y.t0 Vdd 0.0032fF
+C7 y.t2 Vdd 0.0044fF
+C8 y.n0 Vdd 0.0077fF
+C9 y.t1 Vdd 0.0251fF
+C10 y.n1 Vdd 0.0527fF
+C11 y Vdd 0.0068fF
+C12 b a_20_37.t1 0.0046fF
+C13 b a_20_37.t2 0.0065fF
+C14 b a_20_37.n0 0.0260fF
+C15 b a_20_37.t0 0.0229fF
+C16 Vdd a 0.0900fF
+C17 y.t0 c 0.0019fF
+C18 y.t2 c 0.0027fF
+C19 y.n0 c 0.0046fF
+C20 y.t1 c 0.0151fF
+C21 y.n1 c 0.0316fF
+C22 y c 0.0041fF
+C23 y.t0 b 0.0019fF
+C24 y.t2 b 0.0027fF
+C25 y.n0 b 0.0046fF
+C26 y.t1 b 0.0151fF
+C27 y.n1 b 0.0316fF
+C28 y b 0.0041fF
+C29 b a 0.1000fF
+C30 Vdd c 0.0900fF
+C31 y.n0 a_20_37.n0 0.0145fF
+C32 y.n0 a_20_37.t0 0.0128fF
+C33 y.t1 a_20_37.t2 0.0117fF
+C34 y.t1 a_20_37.n0 0.0472fF
+C35 y.t1 a_20_37.t0 0.0414fF
+C36 y.n1 a_20_37.t1 0.0176fF
+C37 y.n1 a_20_37.t2 0.0247fF
+C38 y.n1 a_20_37.n0 0.0990fF
+C39 y.n1 a_20_37.t0 0.0870fF
+C40 y a_20_37.n0 0.0129fF
+C41 y a_20_37.t0 0.0113fF
+C42 Vdd b 0.0900fF
+C43 a_20_37.t1 a 0.0046fF
+C44 a_20_37.t2 a 0.0065fF
+C45 a_20_37.n0 a 0.0260fF
+C46 a_20_37.t0 a 0.0229fF
+C47 Vdd a_20_37.t1 0.0301fF
+C48 Vdd a_20_37.t2 0.0421fF
+C49 Vdd a_20_37.n0 0.1692fF
+C50 Vdd a_20_37.t0 0.1486fF
+C51 a_20_37.t1 Gnd 0.0015fF
+C52 a_20_37.t2 Gnd 0.0022fF
+C53 a_20_37.n0 Gnd 0.0087fF
+C54 a_20_37.t0 Gnd 0.0076fF
+C55 y.t0 Gnd 0.0117fF
+C56 y.t2 Gnd 0.0164fF
+C57 y.n0 Gnd 0.0286fF
+C58 y.t1 Gnd 0.0929fF
+C59 y.n1 Gnd 0.1950fF
+C60 y Gnd 0.0253fF
+C61 b Gnd 0.3900fF
+C62 a Gnd 0.3200fF
+C63 c Gnd 0.3700fF
+C64 Vdd Gnd 1.7500fF

@@ -1,0 +1,22 @@
+* TSPC DFF -- clock-to-Q delay (Part I Q4)
+* R+C post-layout: netlist from Magic extresist merged by tools/rcmerge.py (see README, section R+C)
+* Clock 250 MHz, 100 ps edges; Q drives the assignment's 20/10 lambda inverter. Times at 50% Vdd.
+.include dff_postRC.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p 1.9n 4n)   ; rising edges at 1.05n, 5.05n, 9.05n (50%)
+Mlp ld out Vdd Vdd pfet w=20 l=2      ; load inverter
+Mln ld out Gnd Gnd nfet w=10 l=2
+VD d 0 PWL(0 0 4n 0 4.1n 1.8 8n 1.8 8.1n 0)   ; D changes ~1 ns before the edges at 5.05n / 9.05n
+
+.control
+tran 2p 12n 0 5p
+meas tran tcq_lh TRIG v(clk) VAL=0.9 RISE=2 TARG v(out) VAL=0.9 RISE=1 TD=4.5n
+meas tran tcq_hl TRIG v(clk) VAL=0.9 RISE=3 TARG v(out) VAL=0.9 FALL=1 TD=8.5n
+let tcq = (tcq_lh+tcq_hl)/2
+print tcq
+set curplottitle = Ojaswin-Mahajan-2026122002-Q4-dff-tcq-postlayout-RC
+plot v(clk) v(d)+2 v(out)+4
+.endc
+.end

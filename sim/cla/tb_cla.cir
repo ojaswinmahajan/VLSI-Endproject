@@ -1,0 +1,59 @@
+* 4-bit Sklansky CLA -- worst-case propagation delay (Part I Q3 pre-layout / Q9 post-layout)
+* Vector 1 (PDF):  A=1111, B=0000, c0 toggles 0->1 (1n) and 1->0 (3n)
+* Vector 2 (true worst case found): c0=1, B=0000, A=1110 -> 1111 (a0 rises 6n, falls 8n)
+* Every output drives the assignment's 20/10 lambda inverter. Input edges 100 ps. 50% points.
+* Pick ONE netlist:
+.include cla4_pre.sp
+*.include cla4_post.spice
+.include ../models/magic_models.lib
+
+Vdd Vdd 0 1.8
+Vc0 c0 0 PWL(0 0 1n 0 1.1n 1.8 3n 1.8 3.1n 0 4.5n 0 4.6n 1.8)
+Va0 a0 0 PWL(0 1.8 4.5n 1.8 4.6n 0 6n 0 6.1n 1.8 8n 1.8 8.1n 0)
+Va1 a1 0 1.8
+Va2 a2 0 1.8
+Va3 a3 0 1.8
+Vb0 b0 0 0
+Vb1 b1 0 0
+Vb2 b2 0 0
+Vb3 b3 0 0
+Mlps0 ld_s0 s0 Vdd Vdd pfet w=20 l=2
+Mlns0 ld_s0 s0 Gnd Gnd nfet w=10 l=2
+Mlps1 ld_s1 s1 Vdd Vdd pfet w=20 l=2
+Mlns1 ld_s1 s1 Gnd Gnd nfet w=10 l=2
+Mlps2 ld_s2 s2 Vdd Vdd pfet w=20 l=2
+Mlns2 ld_s2 s2 Gnd Gnd nfet w=10 l=2
+Mlps3 ld_s3 s3 Vdd Vdd pfet w=20 l=2
+Mlns3 ld_s3 s3 Gnd Gnd nfet w=10 l=2
+Mlpcout ld_cout cout Vdd Vdd pfet w=20 l=2
+Mlncout ld_cout cout Gnd Gnd nfet w=10 l=2
+
+.control
+tran 1p 10n 0 5p
+meas tran t_c0r_s0 TRIG v(c0) VAL=0.9 RISE=1 TD=1n TARG v(s0) VAL=0.9 CROSS=1 TD=1n
+meas tran t_c0r_s1 TRIG v(c0) VAL=0.9 RISE=1 TD=1n TARG v(s1) VAL=0.9 CROSS=1 TD=1n
+meas tran t_c0r_s2 TRIG v(c0) VAL=0.9 RISE=1 TD=1n TARG v(s2) VAL=0.9 CROSS=1 TD=1n
+meas tran t_c0r_s3 TRIG v(c0) VAL=0.9 RISE=1 TD=1n TARG v(s3) VAL=0.9 CROSS=1 TD=1n
+meas tran t_c0r_cout TRIG v(c0) VAL=0.9 RISE=1 TD=1n TARG v(cout) VAL=0.9 CROSS=1 TD=1n
+meas tran t_c0f_s0 TRIG v(c0) VAL=0.9 FALL=1 TD=3n TARG v(s0) VAL=0.9 CROSS=1 TD=3n
+meas tran t_c0f_s1 TRIG v(c0) VAL=0.9 FALL=1 TD=3n TARG v(s1) VAL=0.9 CROSS=1 TD=3n
+meas tran t_c0f_s2 TRIG v(c0) VAL=0.9 FALL=1 TD=3n TARG v(s2) VAL=0.9 CROSS=1 TD=3n
+meas tran t_c0f_s3 TRIG v(c0) VAL=0.9 FALL=1 TD=3n TARG v(s3) VAL=0.9 CROSS=1 TD=3n
+meas tran t_c0f_cout TRIG v(c0) VAL=0.9 FALL=1 TD=3n TARG v(cout) VAL=0.9 CROSS=1 TD=3n
+meas tran t_a0r_s0 TRIG v(a0) VAL=0.9 RISE=1 TD=6n TARG v(s0) VAL=0.9 CROSS=1 TD=6n
+meas tran t_a0r_s1 TRIG v(a0) VAL=0.9 RISE=1 TD=6n TARG v(s1) VAL=0.9 CROSS=1 TD=6n
+meas tran t_a0r_s2 TRIG v(a0) VAL=0.9 RISE=1 TD=6n TARG v(s2) VAL=0.9 CROSS=1 TD=6n
+meas tran t_a0r_s3 TRIG v(a0) VAL=0.9 RISE=1 TD=6n TARG v(s3) VAL=0.9 CROSS=1 TD=6n
+meas tran t_a0r_cout TRIG v(a0) VAL=0.9 RISE=1 TD=6n TARG v(cout) VAL=0.9 CROSS=1 TD=6n
+meas tran t_a0f_s0 TRIG v(a0) VAL=0.9 FALL=1 TD=8n TARG v(s0) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0f_s1 TRIG v(a0) VAL=0.9 FALL=1 TD=8n TARG v(s1) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0f_s2 TRIG v(a0) VAL=0.9 FALL=1 TD=8n TARG v(s2) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0f_s3 TRIG v(a0) VAL=0.9 FALL=1 TD=8n TARG v(s3) VAL=0.9 CROSS=1 TD=8n
+meas tran t_a0f_cout TRIG v(a0) VAL=0.9 FALL=1 TD=8n TARG v(cout) VAL=0.9 CROSS=1 TD=8n
+compose allt values $&t_c0r_s0 $&t_c0r_s1 $&t_c0r_s2 $&t_c0r_s3 $&t_c0r_cout $&t_c0f_s0 $&t_c0f_s1 $&t_c0f_s2 $&t_c0f_s3 $&t_c0f_cout $&t_a0r_s0 $&t_a0r_s1 $&t_a0r_s2 $&t_a0r_s3 $&t_a0r_cout $&t_a0f_s0 $&t_a0f_s1 $&t_a0f_s2 $&t_a0f_s3 $&t_a0f_cout
+let tpd_max = vecmax(allt)
+print tpd_max
+set curplottitle = Ojaswin-Mahajan-2026122002-Q3-cla-worstcase-prelayout
+plot v(c0) v(a0)+2 v(s3)+4 v(cout)+6
+.endc
+.end

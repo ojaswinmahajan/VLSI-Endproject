@@ -1,0 +1,61 @@
+* Registered 4-bit CLA (cla_dff layout) -- fmax check (Part I Q10): SAME vectors at T = 955 ps (just faster) -> expect nerr > 0
+* Pick ONE netlist:
+*.include cla_dff_pre.sp
+.include cla_dff_post.spice
+.include ../models/magic_models.lib
+
+.param T=955p
+Vdd Vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 100p 100p '0.5*T-100p' 'T')   ; rising edges (50%) at 1.05n + k*T
+Va0 a0 0 PWL(0.0000n 0 1.4775n 0 1.5775n 1.8 2.4325n 1.8 2.5325n 0 3.3875n 0 3.4875n 1.8 4.3425n 1.8 4.4425n 0 5.2975n 0 5.3975n 1.8)
+Va1 a1 0 PWL(0.0000n 1.8)
+Va2 a2 0 PWL(0.0000n 1.8)
+Va3 a3 0 PWL(0.0000n 1.8)
+Vb0 b0 0 PWL(0.0000n 0)
+Vb1 b1 0 PWL(0.0000n 0)
+Vb2 b2 0 PWL(0.0000n 0)
+Vb3 b3 0 PWL(0.0000n 0)
+Vc0 c0 0 PWL(0.0000n 1.8 6.2525n 1.8 6.3525n 0 7.2075n 0 7.3075n 1.8 8.1625n 1.8 8.2625n 0 9.1175n 0 9.2175n 1.8 10.0725n 1.8 10.1725n 0 11.0275n 0 11.1275n 1.8)
+* vectors (A,B,c0), one per clock: (E,0,1) (F,0,1) (E,0,1) (F,0,1) (E,0,1) (F,0,1) (F,0,0) (F,0,1) (F,0,0) (F,0,1) (F,0,0) (F,0,1)
+* expected S = A+B+c0 appears on s3..s0,cout one cycle after the vector is captured
+
+.control
+tran 2p 14.420n 0 5p
+* check: sample s0..s3,cout just before the edge after each result is captured; count wrong bits
+compose e0 values 1 0 1 0 1 0 1 0 1 0 1 0
+compose e1 values 1 0 1 0 1 0 1 0 1 0 1 0
+compose e2 values 1 0 1 0 1 0 1 0 1 0 1 0
+compose e3 values 1 0 1 0 1 0 1 0 1 0 1 0
+compose e4 values 0 1 0 1 0 1 0 1 0 1 0 1
+let nerr = 0
+let k = 0
+while k < 12
+  let ts = 1.05n + (k+1.9)*955p
+  meas tran q0 FIND v(s0) AT=$&ts
+  if (q0 gt 0.9) ne e0[k]
+    let nerr = nerr + 1
+  end
+  meas tran q1 FIND v(s1) AT=$&ts
+  if (q1 gt 0.9) ne e1[k]
+    let nerr = nerr + 1
+  end
+  meas tran q2 FIND v(s2) AT=$&ts
+  if (q2 gt 0.9) ne e2[k]
+    let nerr = nerr + 1
+  end
+  meas tran q3 FIND v(s3) AT=$&ts
+  if (q3 gt 0.9) ne e3[k]
+    let nerr = nerr + 1
+  end
+  meas tran q4 FIND v(cout) AT=$&ts
+  if (q4 gt 0.9) ne e4[k]
+    let nerr = nerr + 1
+  end
+  let k = k + 1
+end
+echo "wrong output bits (0 = adder works at this clock):"
+print nerr
+set curplottitle = Ojaswin-Mahajan-2026122002-Q6-top-function-prelayout
+plot v(clk) v(a0)+2 v(c0)+4 v(s0)+6 v(s3)+8 v(cout)+10
+.endc
+.end

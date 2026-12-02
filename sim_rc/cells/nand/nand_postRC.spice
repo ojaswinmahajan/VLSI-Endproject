@@ -1,0 +1,51 @@
+* R+C extraction of nand_tap: Magic extresist resistor networks merged into the plain extraction (tools/rcmerge.py)
+
+.option scale=0.09u
+
+M1000 Vdd in2 out.n0 Vdd pfet w=10 l=2
++  ad=100 pd=60 as=60 ps=32
+M1001 a_16_11.t1 in1 Gnd Gnd nfet w=8 l=2
++  ad=48 pd=28 as=40 ps=26
+M1002 out.t2 in1 Vdd Vdd pfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 out.t0 in2 a_16_11.t0 Gnd nfet w=8 l=2
++  ad=40 pd=26 as=0 ps=0
+R0 a_16_11.t0 a_16_11.t1 5.025
+R1 out.n1 out.t2 2.25
+R2 out.n1 out.n0 2.25
+R3 out.n3 out 2.84
+R4 out out.n1 6.746
+R5 out out.t0 8.684
+RL0 u/out out 1m
+RL1 u/in2 in2 1m
+RL2 u/in1 in1 1m
+C0 in1 Vdd 0.1000fF
+C1 in2 out.n0 0.0093fF
+C2 in2 out.t2 0.0093fF
+C3 in2 out.n1 0.0219fF
+C4 in2 out.t0 0.0202fF
+C5 in2 out 0.1206fF
+C6 in2 out.n3 0.0186fF
+C7 Vdd out.n0 0.0116fF
+C8 Vdd out.t2 0.0116fF
+C9 Vdd out.n1 0.0274fF
+C10 Vdd out.t0 0.0253fF
+C11 Vdd out 0.1507fF
+C12 Vdd out.n3 0.0233fF
+C13 in2 Vdd 0.3000fF
+C14 in1 out.n0 0.0033fF
+C15 in1 out.t2 0.0033fF
+C16 in1 out.n1 0.0077fF
+C17 in1 out.t0 0.0071fF
+C18 in1 out 0.0422fF
+C19 in1 out.n3 0.0065fF
+C20 in2 in1 0.1100fF
+C21 out.n0 Gnd 0.0079fF
+C22 out.t2 Gnd 0.0079fF
+C23 out.n1 Gnd 0.0186fF
+C24 out.t0 Gnd 0.0172fF
+C25 out Gnd 0.1025fF
+C26 out.n3 Gnd 0.0158fF
+C27 in2 Gnd 0.0900fF
+C28 in1 Gnd 0.2700fF
+C29 Vdd Gnd 0.8700fF
